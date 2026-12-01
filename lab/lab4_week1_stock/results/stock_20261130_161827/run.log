@@ -1,0 +1,21 @@
+[16:18:27] Lab 4 auto test  |  kernel tag: stock  |  output: /home/pi/lab4_git/lab4/lab4_week1_stock/results/stock_20261130_161827
+[16:18:27] Kernel: 6.18.50+rpt-rpi-v8   (PREEMPT)
+[16:18:28] Built sort_v1 and sort_v1_sorted
+[16:18:33] perf stat -r 3 ./sort_v1  (each run ~4-10 s)
+[16:19:10]   sort_v1: elapsed 9.367997 s, IPC 0.73, branch-misses 327721699
+[16:19:10] perf stat -r 3 ./sort_v1_sorted  (each run ~4-10 s)
+[16:19:27]   sort_v1_sorted: elapsed 4.0561 s, IPC 1.68, branch-misses 372111
+[16:19:27] cyclictest -p 90 -m -t4 -l 10000 -q   [check_unloaded]
+  time: real 10.074 user 0.024 sys 0.208 [16:19:37]   CPU during check_unloaded: avg busy: cpu0=1% cpu1=0% cpu2=0% cpu3=1%  | max temp 59.9 C | 4 samples
+[16:19:37]   check_unloaded  max us per thread: 52 92 31 58  | overflows: 0 0 0 0 
+[16:19:37] cyclictest -p 90 -m -h 500 -t4 -l 300000 -q   [hist_unloaded]
+  time: real 300.076 user 1.132 sys 13.090 [16:24:37]   CPU during hist_unloaded: avg busy: cpu0=0% cpu1=0% cpu2=0% cpu3=0%  | max temp 57.5 C | 147 samples
+[16:24:37]   hist_unloaded  max us per thread: 115 60 61 65  | overflows: 0 0 0 0 
+[16:24:49] Load running: 20 x sort_v1 loops
+[16:24:49] Warm-up 10 s under load
+[16:24:59] cyclictest -p 90 -m -h 500 -t4 -l 300000 -q   [hist_loaded]
+  time: real 300.094 user 8.175 sys 8.174 [16:30:00]   CPU during hist_loaded: avg busy: cpu0=100% cpu1=100% cpu2=100% cpu3=100%  | max temp 82.8 C | 141 samples
+[16:30:00]   hist_loaded  max us per thread: 54 72 56 70  | overflows: 0 0 0 0 
+[16:30:01] Load stopped
+[16:30:01] Done. Summary: /home/pi/lab4_git/lab4/lab4_week1_stock/results/stock_20261130_161827/summary.md
+[16:30:01] Compare kernels: open /home/pi/lab4_git/lab4/lab4_week1_stock/results/ALL_RUNS.csv in Excel (filter by kernel / condition).

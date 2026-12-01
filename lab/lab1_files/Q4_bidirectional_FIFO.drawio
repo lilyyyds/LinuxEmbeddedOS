@@ -1,0 +1,31 @@
+<mxfile host="app.diagrams.net" type="device">
+  <diagram id="fifo-bidirectional" name="Two-FIFO Communication">
+    <mxGraphModel dx="1100" dy="650" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1100" pageHeight="650" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="title" value="Bidirectional Communication Using Two FIFOs" style="text;html=1;align=center;verticalAlign=middle;fontSize=24;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="80" y="40" width="940" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="a" value="Process A&lt;br&gt;&lt;b&gt;Python Controller&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=18;spacing=12;" vertex="1" parent="1">
+          <mxGeometry x="70" y="180" width="230" height="210" as="geometry"/>
+        </mxCell>
+        <mxCell id="b" value="Process B&lt;br&gt;&lt;b&gt;Worker / Player Adapter&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=18;spacing=12;" vertex="1" parent="1">
+          <mxGeometry x="800" y="180" width="230" height="210" as="geometry"/>
+        </mxCell>
+        <mxCell id="request" value="&lt;b&gt;FIFO 1: Requests&lt;/b&gt;&lt;br&gt;A → B" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=18;" vertex="1" parent="1">
+          <mxGeometry x="425" y="180" width="250" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="response" value="&lt;b&gt;FIFO 2: Responses&lt;/b&gt;&lt;br&gt;B → A" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=18;" vertex="1" parent="1">
+          <mxGeometry x="425" y="310" width="250" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="e1" value="Write request" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=2;fontSize=14;labelBackgroundColor=#ffffff;exitX=1;exitY=0.190476;entryX=0;entryY=0.5;" edge="1" parent="1" source="a" target="request"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e2" value="Read request" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=2;fontSize=14;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;entryX=0;entryY=0.190476;" edge="1" parent="1" source="request" target="b"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e3" value="Write response" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=2;fontSize=14;labelBackgroundColor=#ffffff;exitX=0;exitY=0.809524;entryX=1;entryY=0.5;" edge="1" parent="1" source="b" target="response"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e4" value="Read response" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=2;fontSize=14;labelBackgroundColor=#ffffff;exitX=0;exitY=0.5;entryX=1;entryY=0.809524;" edge="1" parent="1" source="response" target="a"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="caption" value="Figure 1. Each FIFO carries data in one direction; two FIFOs provide a request-and-response channel." style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=16;" vertex="1" parent="1"><mxGeometry x="90" y="435" width="920" height="55" as="geometry"/></mxCell>
+        <mxCell id="note" value="Lab 1 extension: MPlayer replies must be routed from standard output into the response FIFO.&lt;br&gt;Creating a second FIFO alone does not make MPlayer send replies." style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=14;fontColor=#555555;" vertex="1" parent="1"><mxGeometry x="90" y="505" width="920" height="60" as="geometry"/></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

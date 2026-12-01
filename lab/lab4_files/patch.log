@@ -1,0 +1,37 @@
+patching file arch/arm/Kconfig
+patching file arch/powerpc/Kconfig
+patching file arch/powerpc/include/asm/stackprotector.h
+patching file arch/powerpc/kvm/Kconfig
+patching file arch/powerpc/platforms/pseries/Kconfig
+patching file arch/powerpc/platforms/pseries/iommu.c
+patching file drivers/gpu/drm/i915/Kconfig
+patching file drivers/gpu/drm/i915/display/intel_crtc.c
+patching file drivers/gpu/drm/i915/display/intel_cursor.c
+patching file drivers/gpu/drm/i915/display/intel_display_trace.h
+patching file drivers/gpu/drm/i915/display/intel_vblank.c
+patching file drivers/gpu/drm/i915/gt/intel_engine_cs.c
+patching file drivers/gpu/drm/i915/gt/intel_execlists_submission.c
+patching file drivers/gpu/drm/i915/gt/uc/intel_guc.h
+patching file drivers/gpu/drm/i915/i915_request.c
+patching file drivers/gpu/drm/i915/i915_trace.h
+patching file drivers/gpu/drm/i915/intel_uncore_trace.h
+patching file drivers/tty/serial/8250/8250.h
+Hunk #1 succeeded at 187 (offset 1 line).
+patching file drivers/tty/serial/8250/8250_core.c
+Hunk #1 succeeded at 401 (offset 15 lines).
+Hunk #2 succeeded at 529 (offset 15 lines).
+patching file drivers/tty/serial/8250/8250_dw.c
+patching file drivers/tty/serial/8250/8250_port.c
+Hunk #5 succeeded at 3253 (offset 10 lines).
+Hunk #6 succeeded at 3279 (offset 10 lines).
+Hunk #7 succeeded at 3327 (offset 10 lines).
+Hunk #8 succeeded at 3357 (offset 10 lines).
+Hunk #9 succeeded at 3367 (offset 10 lines).
+Hunk #10 succeeded at 3431 (offset 10 lines).
+Hunk #11 succeeded at 3463 (offset 10 lines).
+Hunk #12 succeeded at 3502 (offset 10 lines).
+Hunk #13 succeeded at 3531 (offset 10 lines).
+Hunk #14 succeeded at 3558 (offset 10 lines).
+patching file include/linux/serial_8250.h
+patching file kernel/ksysfs.c
+patching file localversion-rt

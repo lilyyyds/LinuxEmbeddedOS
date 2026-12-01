@@ -1,0 +1,279 @@
+{
+  "model_load_seconds": 0.3801410000000005,
+  "samples": [
+    {
+      "id": 1,
+      "title": "Cursive word on white paper",
+      "file": "images/picture_1_original.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Hello_handwriting_sample.JPG",
+      "author": "Tstilz",
+      "license": "Public domain",
+      "license_url": "https://commons.wikimedia.org/wiki/File:Hello_handwriting_sample.JPG",
+      "boxes": [
+        [
+          75,
+          100,
+          755,
+          405
+        ]
+      ],
+      "original_size": [
+        761,
+        440
+      ],
+      "lines": [
+        {
+          "line": 1,
+          "file": "images/picture_1_line_1.png",
+          "box": [
+            75,
+            100,
+            755,
+            405
+          ],
+          "prediction": "ifello",
+          "seconds": 0.4938091669999993,
+          "model": "microsoft/trocr-small-handwritten",
+          "weights_revision": "8cb4cfdbd0f9863f3e8e62f7563321c2f0282c56",
+          "device": "cpu",
+          "token_limit_reached": false
+        }
+      ],
+      "combined_output": "ifello"
+    },
+    {
+      "id": 2,
+      "title": "Photographed note on graph paper",
+      "file": "images/picture_2_original.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Image_handwriting_english.jpg",
+      "author": "Nelvemon",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "boxes": [
+        [
+          60,
+          900,
+          3264,
+          1285
+        ],
+        [
+          60,
+          1230,
+          2700,
+          1640
+        ]
+      ],
+      "original_size": [
+        3264,
+        2448
+      ],
+      "lines": [
+        {
+          "line": 1,
+          "file": "images/picture_2_line_1.png",
+          "box": [
+            60,
+            900,
+            3264,
+            1285
+          ],
+          "prediction": "This is a text to handwritten",
+          "seconds": 0.11497491600000043,
+          "model": "microsoft/trocr-small-handwritten",
+          "weights_revision": "8cb4cfdbd0f9863f3e8e62f7563321c2f0282c56",
+          "device": "cpu",
+          "token_limit_reached": false
+        },
+        {
+          "line": 2,
+          "file": "images/picture_2_line_2.png",
+          "box": [
+            60,
+            1230,
+            2700,
+            1640
+          ],
+          "prediction": "recognition for Tasin-O.",
+          "seconds": 0.12640337499999976,
+          "model": "microsoft/trocr-small-handwritten",
+          "weights_revision": "8cb4cfdbd0f9863f3e8e62f7563321c2f0282c56",
+          "device": "cpu",
+          "token_limit_reached": false
+        }
+      ],
+      "combined_output": "This is a text to handwritten\nrecognition for Tasin-O."
+    },
+    {
+      "id": 3,
+      "title": "Blue and red handwriting on yellow paper",
+      "file": "images/picture_3_original.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Handwriting.png",
+      "author": "Max Naylor",
+      "license": "Public domain",
+      "license_url": "https://commons.wikimedia.org/wiki/File:Handwriting.png",
+      "boxes": [
+        [
+          40,
+          35,
+          640,
+          112
+        ],
+        [
+          65,
+          110,
+          610,
+          182
+        ],
+        [
+          240,
+          178,
+          385,
+          239
+        ],
+        [
+          125,
+          245,
+          495,
+          318
+        ],
+        [
+          35,
+          350,
+          605,
+          413
+        ],
+        [
+          35,
+          414,
+          670,
+          484
+        ],
+        [
+          170,
+          490,
+          515,
+          555
+        ]
+      ],
+      "original_size": [
+        701,
+        580
+      ],
+      "lines": [
+        {
+          "line": 1,
+          "file": "images/picture_3_line_1.png",
+          "box": [
+            40,
+            35,
+            640,
+            112
+          ],
+          "prediction": "What links here may be said that it lacks sufficient in the source of unclear that the subject of the foreign government",
+          "seconds": 0.24963887500000048,
+          "model": "microsoft/trocr-small-handwritten",
+          "weights_revision": "8cb4cfdbd0f9863f3e8e62f7563321c2f0282c56",
+          "device": "cpu",
+          "token_limit_reached": false
+        },
+        {
+          "line": 2,
+          "file": "images/picture_3_line_2.png",
+          "box": [
+            65,
+            110,
+            610,
+            182
+          ],
+          "prediction": "http www www_cc_ccs_333_333_0_1_1_0_0_0______________________________________________________________________________________________________________________________________________________________________________________________________________",
+          "seconds": 2.5596651249999995,
+          "model": "microsoft/trocr-small-handwritten",
+          "weights_revision": "8cb4cfdbd0f9863f3e8e62f7563321c2f0282c56",
+          "device": "cpu",
+          "token_limit_reached": true
+        },
+        {
+          "line": 3,
+          "file": "images/picture_3_line_3.png",
+          "box": [
+            240,
+            178,
+            385,
+            239
+          ],
+          "prediction": "References and other factors were also",
+          "seconds": 0.18023733400000097,
+          "model": "microsoft/trocr-small-handwritten",
+          "weights_revision": "8cb4cfdbd0f9863f3e8e62f7563321c2f0282c56",
+          "device": "cpu",
+          "token_limit_reached": false
+        },
+        {
+          "line": 4,
+          "file": "images/picture_3_line_4.png",
+          "box": [
+            125,
+            245,
+            495,
+            318
+          ],
+          "prediction": "displaystyle 3_ 2 2 1 1 1 2 2 2 2 2 2 2 2 2 2 0 1 1 1 1",
+          "seconds": 0.36803029200000026,
+          "model": "microsoft/trocr-small-handwritten",
+          "weights_revision": "8cb4cfdbd0f9863f3e8e62f7563321c2f0282c56",
+          "device": "cpu",
+          "token_limit_reached": false
+        },
+        {
+          "line": 5,
+          "file": "images/picture_3_line_5.png",
+          "box": [
+            35,
+            350,
+            605,
+            413
+          ],
+          "prediction": "100 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000",
+          "seconds": 2.1348429169999985,
+          "model": "microsoft/trocr-small-handwritten",
+          "weights_revision": "8cb4cfdbd0f9863f3e8e62f7563321c2f0282c56",
+          "device": "cpu",
+          "token_limit_reached": true
+        },
+        {
+          "line": 6,
+          "file": "images/picture_3_line_6.png",
+          "box": [
+            35,
+            414,
+            670,
+            484
+          ],
+          "prediction": "PROPERMATIONAL",
+          "seconds": 0.18218804199999994,
+          "model": "microsoft/trocr-small-handwritten",
+          "weights_revision": "8cb4cfdbd0f9863f3e8e62f7563321c2f0282c56",
+          "device": "cpu",
+          "token_limit_reached": false
+        },
+        {
+          "line": 7,
+          "file": "images/picture_3_line_7.png",
+          "box": [
+            170,
+            490,
+            515,
+            555
+          ],
+          "prediction": "References",
+          "seconds": 0.16020670900000056,
+          "model": "microsoft/trocr-small-handwritten",
+          "weights_revision": "8cb4cfdbd0f9863f3e8e62f7563321c2f0282c56",
+          "device": "cpu",
+          "token_limit_reached": false
+        }
+      ],
+      "combined_output": "What links here may be said that it lacks sufficient in the source of unclear that the subject of the foreign government\nhttp www www_cc_ccs_333_333_0_1_1_0_0_0______________________________________________________________________________________________________________________________________________________________________________________________________________\nReferences and other factors were also\ndisplaystyle 3_ 2 2 1 1 1 2 2 2 2 2 2 2 2 2 2 0 1 1 1 1\n100 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000\nPROPERMATIONAL\nReferences"
+    }
+  ]
+}

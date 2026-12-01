@@ -1,0 +1,19 @@
+size of data = 131072, size of *data = 4
+elapsed time = 9.44445
+
+ Performance counter stats for './sort_v1':
+
+     9,453,988,090      task-clock:u                     #    0.996 CPUs utilized             
+                 0      context-switches:u               #    0.000 /sec                      
+                 0      cpu-migrations:u                 #    0.000 /sec                      
+                80      page-faults:u                    #    8.462 /sec                      
+    10,172,610,105      instructions:u                   #    0.72  insn per cycle            
+    14,035,516,854      cycles:u                         #    1.485 GHz                       
+       327,418,550      branch-misses:u                                                       
+
+       9.490163404 seconds time elapsed
+
+       9.447389000 seconds user
+       0.002987000 seconds sys
+
+

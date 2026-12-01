@@ -1,0 +1,15 @@
+date,kernel,test,condition,thread,min_us,avg_us,max_us,overflows,elapsed_s,instructions,cycles,branches,branch_misses,ipc
+20261130_161827,stock,perf,sort_v1,,,,,,9.367997,10172610258,14019614625,NA,327721699,0.73
+20261130_161827,stock,perf,sort_v1_sorted,,,,,,4.0561,10190553458,6067497246,NA,372111,1.68
+20261130_161827,stock,cyclictest,check_unloaded,0,4,7,52,0,,,,,,
+20261130_161827,stock,cyclictest,check_unloaded,1,4,7,92,0,,,,,,
+20261130_161827,stock,cyclictest,check_unloaded,2,4,7,31,0,,,,,,
+20261130_161827,stock,cyclictest,check_unloaded,3,4,7,58,0,,,,,,
+20261130_161827,stock,cyclictest,hist_unloaded,0,4,11,115,0,,,,,,
+20261130_161827,stock,cyclictest,hist_unloaded,1,4,10,60,0,,,,,,
+20261130_161827,stock,cyclictest,hist_unloaded,2,4,10,61,0,,,,,,
+20261130_161827,stock,cyclictest,hist_unloaded,3,4,11,65,0,,,,,,
+20261130_161827,stock,cyclictest,hist_loaded,0,6,12,54,0,,,,,,
+20261130_161827,stock,cyclictest,hist_loaded,1,7,14,72,0,,,,,,
+20261130_161827,stock,cyclictest,hist_loaded,2,6,14,56,0,,,,,,
+20261130_161827,stock,cyclictest,hist_loaded,3,5,11,70,0,,,,,,

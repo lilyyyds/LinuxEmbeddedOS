@@ -1,0 +1,18 @@
+{
+  "prediction": "Helloworld ...",
+  "seconds": 0.37732216600000035,
+  "model": "microsoft/trocr-small-handwritten",
+  "weights_revision": "8cb4cfdbd0f9863f3e8e62f7563321c2f0282c56",
+  "device": "cpu",
+  "token_limit_reached": false,
+  "load_seconds": 0.350212666,
+  "reference": "HELLO WORLD",
+  "exact_match": false,
+  "case_insensitive_match": false,
+  "character_errors": 13,
+  "reference_characters": 11,
+  "cer": 1.1818181818181819,
+  "word_errors": 2,
+  "reference_words": 2,
+  "wer": 1.0
+}

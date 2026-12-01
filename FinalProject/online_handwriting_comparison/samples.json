@@ -1,0 +1,42 @@
+[
+  {
+    "row": 200,
+    "text": "mind together we cannot solve the further",
+    "file": "images/picture_1.jpg",
+    "source": "https://huggingface.co/datasets/Teklia/IAM-line/viewer/default/test?row=200",
+    "picture": 1,
+    "style": "Rounded, mostly separated print"
+  },
+  {
+    "row": 400,
+    "text": "be really afraid , help us to know that when",
+    "file": "images/picture_2.jpg",
+    "source": "https://huggingface.co/datasets/Teklia/IAM-line/viewer/default/test?row=400",
+    "picture": 2,
+    "style": "Thin, right-slanted cursive"
+  },
+  {
+    "row": 600,
+    "text": "is added , not because this is at all relevant",
+    "file": "images/picture_3.jpg",
+    "source": "https://huggingface.co/datasets/Teklia/IAM-line/viewer/default/test?row=600",
+    "picture": 3,
+    "style": "Large, connected cursive"
+  },
+  {
+    "row": 1000,
+    "text": "fainting appetite and added a more exquisite and",
+    "file": "images/picture_4.jpg",
+    "source": "https://huggingface.co/datasets/Teklia/IAM-line/viewer/default/test?row=1000",
+    "picture": 4,
+    "style": "Tilted, mostly separated print"
+  },
+  {
+    "row": 1400,
+    "text": "Alf Barton , who in 1911 was presented",
+    "file": "images/picture_5.jpg",
+    "source": "https://huggingface.co/datasets/Teklia/IAM-line/viewer/default/test?row=1400",
+    "picture": 5,
+    "style": "Irregular mixed handwriting with digits"
+  }
+]

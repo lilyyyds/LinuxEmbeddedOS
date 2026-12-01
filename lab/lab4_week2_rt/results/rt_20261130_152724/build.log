@@ -1,0 +1,2 @@
+gcc -std=c99 -o sort_v1 sort_v1.c
+gcc -std=c99 -DSORTED -o sort_v1_sorted sort_v1.c

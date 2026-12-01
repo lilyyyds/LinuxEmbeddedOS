@@ -1,0 +1,56 @@
+== check_unloaded  15:28:30
+-- sort_v1 processes:
+    PID USER     CLS RTPRIO  NI PRI PSR %CPU COMMAND
+   (total sort_v1 running: 0)
+-- cyclictest threads:
+    PID     TID CLS RTPRIO  NI PSR %CPU COMMAND
+   2654    2654  TS      -   0   3  0.1 cyclictest
+   2654    2656  FF     90   -   1  0.7 cyclictest
+   2654    2657  FF     90   -   2  0.5 cyclictest
+   2654    2658  FF     90   -   3  0.3 cyclictest
+   2654    2659  FF     90   -   2  0.1 cyclictest
+-- chrt -p 2656 (cyclictest worker thread)
+pid 2656's current scheduling policy: SCHED_FIFO
+pid 2656's current scheduling priority: 90
+
+== hist_unloaded  15:28:40
+-- sort_v1 processes:
+    PID USER     CLS RTPRIO  NI PRI PSR %CPU COMMAND
+   (total sort_v1 running: 0)
+-- cyclictest threads:
+    PID     TID CLS RTPRIO  NI PSR %CPU COMMAND
+   2773    2773  TS      -   0   3  0.3 cyclictest
+   2773    2775  FF     90   -   2  1.3 cyclictest
+   2773    2777  FF     90   -   1  1.3 cyclictest
+   2773    2778  FF     90   -   3  1.3 cyclictest
+   2773    2779  FF     90   -   0  1.1 cyclictest
+-- chrt -p 2775 (cyclictest worker thread)
+pid 2775's current scheduling policy: SCHED_FIFO
+pid 2775's current scheduling priority: 90
+
+== hist_loaded  15:34:03
+-- sort_v1 processes:
+    PID USER     CLS RTPRIO  NI PRI PSR %CPU COMMAND
+   3884 pi        TS      -   0  19   1 27.5 sort_v1
+   3885 pi        TS      -   0  19   3 26.8 sort_v1
+   3887 pi        TS      -   0  19   1 29.2 sort_v1
+   3900 pi        TS      -   0  19   2 17.7 sort_v1
+   3903 pi        TS      -   0  19   1 20.3 sort_v1
+   3904 pi        TS      -   0  19   1 20.0 sort_v1
+   3905 pi        TS      -   0  19   3 27.8 sort_v1
+   (total sort_v1 running: 20)
+-- chrt -p 3884 (sort_v1)
+pid 3884's current scheduling policy: SCHED_OTHER
+pid 3884's current scheduling priority: 0
+pid 3884's current runtime parameter: 2100000
+-- cyclictest threads:
+    PID     TID CLS RTPRIO  NI PSR %CPU COMMAND
+   3975    3975  TS      -   0   0  0.1 cyclictest
+   3975    3977  FF     90   -   1  1.4 cyclictest
+   3975    3978  FF     90   -   1  1.7 cyclictest
+   3975    3979  FF     90   -   3  1.5 cyclictest
+   3975    3980  FF     90   -   3  1.5 cyclictest
+-- chrt -p 3977 (cyclictest worker thread)
+pid 3977's current scheduling policy: SCHED_FIFO
+pid 3977's current scheduling priority: 90
+

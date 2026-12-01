@@ -1,0 +1,19 @@
+# started on Wed Sep 23 14:35:46 2026
+
+
+ Performance counter stats for 'python more_video_control_perf.py 0.2':
+
+       201,055,570      task-clock                       #    0.040 CPUs utilized             
+               334      context-switches                 #    1.661 K/sec                     
+                15      cpu-migrations                   #   74.606 /sec                      
+             1,780      page-faults                      #    8.853 K/sec                     
+       145,136,409      instructions                     #    0.45  insn per cycle            
+       324,407,457      cycles                           #    1.614 GHz                       
+         2,081,772      branch-misses                                                         
+
+       4.991501726 seconds time elapsed
+
+       0.153336000 seconds user
+       0.053875000 seconds sys
+
+

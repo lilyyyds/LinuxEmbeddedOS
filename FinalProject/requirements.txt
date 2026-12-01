@@ -1,0 +1,6 @@
+torch==2.8.0
+transformers==4.55.4
+Pillow==11.3.0
+streamlit==1.50.0
+sentencepiece==0.2.1
+protobuf>=3.20,<7

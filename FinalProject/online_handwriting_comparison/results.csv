@@ -1,0 +1,6 @@
+picture,style,reference,prediction,exact_match,cer,alphanumeric_cer,seconds,source
+1,"Rounded, mostly separated print",mind together we cannot solve the further,mind together we cannot solve the further,True,0.0,0.0,0.48269395800000003,https://huggingface.co/datasets/Teklia/IAM-line/viewer/default/test?row=200
+2,"Thin, right-slanted cursive","be really afraid , help us to know that when","be really afraid , help in to know that when",False,0.045454545454545456,0.058823529411764705,0.14419391699999995,https://huggingface.co/datasets/Teklia/IAM-line/viewer/default/test?row=400
+3,"Large, connected cursive","is added , not because this is at all relevant","is added , not because this is at all relevant",True,0.0,0.0,0.15862054099999945,https://huggingface.co/datasets/Teklia/IAM-line/viewer/default/test?row=600
+4,"Tilted, mostly separated print",fainting appetite and added a more exquisite and,fainting appetite and added a more exquisite and,True,0.0,0.0,0.1525645830000002,https://huggingface.co/datasets/Teklia/IAM-line/viewer/default/test?row=1000
+5,Irregular mixed handwriting with digits,"Alf Barton , who in 1911 was presented","OSU , Doctor , who in 1911 was presented",False,0.23684210526315788,0.23333333333333334,0.18536583299999965,https://huggingface.co/datasets/Teklia/IAM-line/viewer/default/test?row=1400

@@ -1,0 +1,18 @@
+./sort_v1: Interrupt
+
+ Performance counter stats for './sort_v1':
+
+       163,990,721      task-clock:u                     #    0.988 CPUs utilized             
+                 0      context-switches:u               #    0.000 /sec                      
+                 0      cpu-migrations:u                 #    0.000 /sec                      
+                79      page-faults:u                    #  481.735 /sec                      
+       177,560,450      instructions:u                   #    0.73  insn per cycle            
+       243,307,940      cycles:u                         #    1.484 GHz                       
+         5,610,138      branch-misses:u                                                       
+
+       0.166024574 seconds time elapsed
+
+       0.162759000 seconds user
+       0.002977000 seconds sys
+
+

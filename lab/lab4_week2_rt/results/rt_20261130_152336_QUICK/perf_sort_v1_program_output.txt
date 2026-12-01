@@ -1,0 +1,2 @@
+size of data = 131072, size of *data = 4
+elapsed time = 9.44751

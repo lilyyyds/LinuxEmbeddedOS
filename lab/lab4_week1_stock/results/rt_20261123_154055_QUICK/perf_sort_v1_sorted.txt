@@ -1,0 +1,20 @@
+# started on Mon Nov 23 15:41:11 2026
+
+
+ Performance counter stats for './sort_v1_sorted':
+
+     3,182,358,181      task-clock:u                     #    0.998 CPUs utilized             
+                 0      context-switches:u               #    0.000 /sec                      
+                 0      cpu-migrations:u                 #    0.000 /sec                      
+               111      page-faults:u                    #   34.880 /sec                      
+     4,744,242,331      cycles:u                         #    1.491 GHz                       
+     7,960,390,857      instructions:u                   #    1.68  insn per cycle            
+   <not supported>      branches:u                                                            
+           366,508      branch-misses:u                                                       
+
+       3.189480694 seconds time elapsed
+
+       3.181875000 seconds user
+       0.001996000 seconds sys
+
+

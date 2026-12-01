@@ -1,0 +1,322 @@
+# Lab 4 — Understanding Linux Performance and PREEMPT_RT
+
+**Evidence-based review and study notes / 基于实际文件的实验总结**  
+Reviewed: 26 October 2026. Scope: the code and logs in this `lab4_files` folder, plus clearly identified observations previously shared in chat. This review did not execute the ARM binaries or change the original experiment files.
+
+## 1. What was this lab actually about?
+
+The lab connects three questions:
+
+1. **How efficiently does a program execute?** Measure CPU performance with `perf` and sorted/unsorted data.
+2. **How late can a scheduled task run?** Measure wake-up latency with `cyclictest`.
+3. **How accurately can software control a physical output?** Measure GPIO square waves with an oscilloscope.
+
+You then build and boot a PREEMPT_RT kernel and repeat measurements. The objective is to understand both application behavior and operating-system timing—not simply to obtain the highest frequency.
+
+**中文：这不是单纯“编译内核”的实验。它把 CPU 执行效率、操作系统调度延迟、GPIO 实际输出联系起来，再检查实时内核带来了什么变化。**
+
+| Experiment | What changes? | What is measured? | Main lesson |
+|---|---|---|---|
+| Sorted vs. unsorted C benchmark | Order of array elements | Elapsed time, instructions, cycles, branch misses | Data order affects branch prediction |
+| Stock vs. RT cyclictest | Kernel and load condition | Wake-up latency distribution and observed maximum | Predictability matters beyond average latency |
+| Python vs. ordinary C square wave | Language and waiting mechanism | Frequency, period, jitter | Software delays are not precise hardware clocks |
+| RT C vs. ordinary C under load | Scheduling policy, memory handling, waiting method | Physical waveform and scheduling information | RT performance depends on application design too |
+
+## 2. Kernel, processes, threads, and “real time”
+
+The **kernel（内核）** manages CPU scheduling, memory, interrupts, and device access. Your C/Python programs run in user space; the kernel decides when their runnable threads receive CPU time.
+
+A **process（进程）** is a running program with its resources. A **thread（线程）** is an execution flow inside a process. The Pi has four CPU cores, but can have many more runnable processes/threads; they share the available cores.
+
+**Latency（延迟）** is the time between an intended event and its actual handling. **Jitter（抖动）** is variation in timing. **Throughput（吞吐量）** describes how much work completes per unit time. Better throughput does not necessarily mean better worst-case timing.
+
+PREEMPT_RT makes more kernel work preemptible, uses priority-inheritance-aware locking, and moves much interrupt work into schedulable threads. It aims to reduce the delay before a high-priority runnable task executes. Some critical paths remain non-preemptible; it is not a promise of zero latency. [Linux kernel RT theory](https://docs.kernel.org/core-api/real-time/theory.html)
+
+Ordinary Linux already supports `SCHED_FIFO`; using that policy is not exclusive to PREEMPT_RT. RT kernel changes reduce additional kernel-side obstacles to timely execution.
+
+**中文：实时的重点是“按时”，而不是“所有程序更快”。换内核和给程序设置实时策略是两件不同的事。**
+
+## 3. What your files prove about the kernel build
+
+The captured `uname -a` in both `test2_chrt.txt` and `test4_chrt.txt` reports:
+
+```text
+Linux cl2939-bmr98 6.18.57-rt7-v8+ #1 SMP PREEMPT_RT
+Mon Oct 19 19:15:53 EDT 2026 aarch64 GNU/Linux
+```
+
+This is direct evidence that the system was running a 64-bit PREEMPT_RT kernel during those captures. The October 19 timestamp is the kernel build timestamp; the capture files are dated October 26.
+
+| Root-level file | Evidence |
+|---|---|
+| `patch.log` | Patch application output; some hunks succeeded with line offsets. No failed-hunk message was found. An offset is not itself a failure. |
+| `make.log` | Kernel/device-tree/module build output. No matching fatal build-error markers were found in the review. A saved exit status is not present. |
+| `modules_install.log` | Installs into `/lib/modules/6.18.57-rt7-v8+` and finishes with `DEPMOD` for that release. |
+| `test2_chrt.txt`, `test4_chrt.txt` | Stronger end-to-end evidence: the new kernel actually booted and hosted the tests. |
+
+Conceptually, the workflow is:
+
+```text
+Kernel source + RT patch
+          ↓ apply patch
+Modified source + kernel configuration (.config)
+          ↓ compile Image, modules, dtbs
+Kernel image + device drivers + device-tree files
+          ↓ install and select boot image
+Reboot into the new kernel
+          ↓ verify uname and run experiments
+```
+
+`modules_install` installs compiled modules; it is not a second full kernel compilation. Compilation alone does not switch the running kernel. Building a kernel is also different from compiling `test_rt_v16.c`: the former builds the OS core, the latter builds a user-space application.
+
+**Important provenance distinction:** `lab4_files_f26/logs/` contains another set of logs. Its module-install log targets **6.1.93-rt32-v8+**, so it is an older/reference set, not evidence for this 6.18.57 installation. Do not combine the two sets in the report.
+
+The saved files do not include the exact source commit, `.config`, original boot configuration, or actual build duration. The handout's 2.5-hour estimate should not be presented as your measured compilation time.
+
+**中文：你们不是只有“编译过”的记录，而是有启动后 `uname` 的证据；这部分完成得很扎实。注意别把课程文件夹里的旧日志当成自己的新内核日志。**
+
+## 4. Experiment A — Why do sorted data run faster?
+
+### What your source does
+
+`lab4_files_f26/c_tests/sort_v1.c`:
+
+- Generates 32,768 integers, each in the range 0–255.
+- Repeats an array traversal 20,000 times.
+- Adds an element only when `data[c] >= 128`.
+- Optionally sorts the array once before the repeated traversal, controlled by `#ifdef SORTED`.
+
+The experiment is **not a comparison of two sorting algorithms**. It compares the same conditional summation on two data orders.
+
+Reproduction commands matching this source structure (not an assertion that the archived binaries were built with these exact flags):
+
+```bash
+gcc -std=c99 -O0 -o sort_v1 sort_v1.c
+gcc -std=c99 -O0 -DSORTED -o sort_v1_sorted sort_v1.c
+perf stat ./sort_v1
+perf stat ./sort_v1_sorted
+```
+
+With random order, the branch `data[c] >= 128` changes unpredictably. With sorted order, it is false for the lower portion and true for the upper portion. This regular pattern is easier for the CPU branch predictor, reducing misprediction penalties.
+
+### Your recorded results
+
+Source: the four `perf_stock_*.txt` and `perf_rt_*.txt` files in `c_tests`. “Stock” and “RT” here follow their file labels; the perf outputs themselves do not embed a kernel release.
+
+| Labeled kernel | Data order | Elapsed time (s) | Branch misses | Instructions per cycle |
+|---|---|---:|---:|---:|
+| Stock | Unsorted | 9.371456 | 327,624,665 | 0.73 |
+| Stock | Sorted | 4.049361 | 373,710 | 1.68 |
+| PREEMPT_RT | Unsorted | 9.425720 | 327,769,236 | 0.73 |
+| PREEMPT_RT | Sorted | 4.097315 | 374,430 | 1.67 |
+
+Computed from those elapsed times:
+
+- Stock sorted speedup: **2.314×**.
+- RT sorted speedup: **2.300×**.
+- In these single runs, RT elapsed time was about **0.58% higher** for unsorted and **1.18% higher** for sorted. Without repeats, this is not a reliable estimate of intrinsic RT overhead.
+
+The large branch-miss reduction and similar instruction counts support the branch-prediction explanation. The RT kernel did not make this CPU-bound benchmark faster in the saved runs; that does not contradict its purpose.
+
+**中文：排序一次后，后面反复执行的 `if` 更容易被 CPU 猜对，所以大幅变快。这个实验主要讲 CPU 架构，不是证明实时内核能加速排序。**
+
+### Interpretation limits
+
+- The source starts `clock()` **before** the conditional `qsort`, so its internal timing includes sorting. `perf` elapsed time includes the whole process. `clock()` measures process CPU time, not wall-clock time.
+- The separate root-level `perf_unsorted_stock.txt` is a different baseline run: **9.055432 s**, and `branches:u` explicitly says `<not supported>`. Do not silently mix it into the four-run table.
+- Total branch counts are absent from the four main logs. A **branch-miss percentage cannot be calculated** from branch misses alone.
+- Event names end in `:u`. Report the counters as recorded; zero `context-switches:u` does not establish that the process never experienced scheduling switches.
+- `sum` is not printed or otherwise made observable. Optimized builds can transform/remove benchmark work. Preserve build flags for comparable measurements.
+
+## 5. Experiment B — What does cyclictest measure?
+
+`cyclictest` repeatedly sleeps until a planned wake-up time, then measures:
+
+```text
+wake-up latency = actual execution time − intended wake-up time
+```
+
+It does not produce the GPIO square wave. It isolates timer/scheduler responsiveness more directly than an application waveform test.
+
+The RT logs show four test threads with priority 90, an interval of 1,000 microseconds, and 300,000 completed iterations each. That is roughly five minutes per run. Four threads do not automatically imply one permanently pinned thread per core.
+
+### Recorded latency summaries
+
+Values below are interpreted in microseconds, consistent with the lab's default cyclictest mode. Columns inside each cell are threads 0–3.
+
+| Saved condition | Minimum (µs) | Average (µs) | Maximum (µs) | Histogram overflows |
+|---|---|---|---|---|
+| Stock idle | 4, 4, 4, 4 | 9, 10, 10, 9 | 2605, 1880, 2119, 2697 | 7, 8, 1, 2 |
+| RT unloaded | 4, 4, 4, 4 | 13, 12, 12, 11 | 54, 110, 98, 72 | 0, 0, 0, 0 |
+| RT loaded | 5, 6, 6, 5 | 11, 13, 12, 11 | 68, 80, 72, 68 | 0, 0, 0, 0 |
+
+Sources: `hist_stock_idle.txt`, `cyclic_rt_unloaded.txt`, `cyclic_rt_loaded.txt`.
+
+The observed maximum across threads changed from **2697 µs (stock idle)** to **110 µs (RT unloaded)**. The RT loaded run's observed maximum was **80 µs**. This is consistent with substantially smaller latency outliers in these RT measurements, even though average latency did not improve.
+
+**中文：普通内核大部分时候也很快，但偶尔迟到约 2.7 ms；实时内核这两次测试中的最大迟到小得多。这正是“平均快”和“更可预测”的区别。**
+
+Do not conclude that load improves latency because 80 is less than 110. These are finite measurements from different runs, not guaranteed upper bounds. Repeat matched tests before drawing a causal conclusion.
+
+### Histogram and load evidence
+
+- A histogram counts how often each latency bin occurred. The stock file has 18 overflows beyond the saved 0–499 µs bins; these are **outlying latency samples**, not failed tests. Each thread's bin total plus overflows equals 300,000.
+- A chart showing only 0–499 µs would hide the stock test's most important outliers. Annotate maximum latency and overflow counts alongside the chart.
+- The loaded RT log's 1-minute load average rises from **0.52 to 25.26** (maximum observed 25.51), supporting substantial sustained contention later in that run. Its opening condition was lighter, and load average is not a per-core utilization percentage.
+- No stock-loaded cyclictest file was found here. Thus this folder does not yet support a complete stock-loaded versus RT-loaded comparison.
+- Exact commands and kernel headers are not embedded in all latency files; retain those alongside the results for stronger reproducibility.
+
+## 6. Experiment C — Python and ordinary C square waves
+
+A square wave alternates GPIO high and low. If each state lasts `d` seconds, the ideal period is `T = 2d`, and `f = 1/(2d)`. Actual software execution and scheduling can perturb edge timing.
+
+### Your Python implementation
+
+`python_code/blink_v3.py` asks for frequency in Hz, computes `interval = 1/(2*frequency)`, then alternates `GPIO.output()` and relative `time.sleep(interval)`. It uses **BCM GPIO 13**.
+
+Each sleep is relative to when it is called. Code overhead and delayed rescheduling can lengthen the cycle; repeated relative waits can accumulate drift.
+
+### Your C implementation — an important clarification
+
+`c_tests/blink_v7.c` already accepts a **command-line half-period in nanoseconds**. You do not need to edit and recompile just to change that parameter:
+
+```bash
+sudo ./blink_v7 500000
+```
+
+This requests a 500,000 ns = 500 µs half-period, or **1 kHz nominal frequency**. With no argument, it uses that same default.
+
+Unlike a simple relative sleep loop, this file uses:
+
+```c
+clock_nanosleep(CLOCK_MONOTONIC, TIMER_ABSTIME, &t, NULL);
+```
+
+It advances a planned absolute deadline after each edge. This reduces cumulative drift, but cannot guarantee that the thread executes exactly at the deadline. If a deadline is already past, the wait returns immediately; late edges can therefore be followed by short catch-up intervals. [clock_nanosleep manual](https://man7.org/linux/man-pages/man2/clock_nanosleep.2.html)
+
+The loop stops when its scheduled time reaches approximately 100 seconds. The variable called `period` is actually the **half-period**, not the full square-wave period.
+
+**中文：之前“改频率必须改源码”的泛化不适用于这份实际代码。`blink_v7 500000` 的参数单位是纳秒；RT 程序的 `1500/2500` 则是循环次数，两者不能混用。**
+
+### What the oscilloscope adds
+
+The oscilloscope measures the actual electrical output, including effects of code, scheduling, and GPIO access. Record frequency, period, duty cycle/pulse widths where available, and edge variation. A mean frequency within 10% of a target does not prove low jitter.
+
+Scope photos shared earlier in chat showed **1.000 kHz / 1.000 ms**, and you reported **61.7 kHz** for an RT run. These photos are not stored in the reviewed folder, and their complete run conditions are not preserved here. Treat them as separately reported observations, not a complete four-condition waveform dataset.
+
+## 7. Experiment D — Your real-time square-wave application
+
+The completed `test_rt_v16.c` adds exactly the missing toggle:
+
+```c
+PinValue = !PinValue;
+gpioWrite(13, PinValue);
+```
+
+It performs a busy-wait loop before each toggle. Two loop-and-toggle iterations make one period. `./test_rt_v16 2500` means **2500 delay-loop iterations per toggle**, not 2500 Hz or 2500 µs.
+
+| Code feature | Purpose | Important boundary |
+|---|---|---|
+| `gpioInitialise`, `gpioSetMode` | Prepare pigpio and BCM GPIO 13 | Initialization errors should be checked |
+| `SCHED_FIFO`, priority 49 | Give the calling thread RT scheduling priority | Higher-priority RT work and interrupts can still delay it |
+| `mlockall` | Lock memory mappings against paging | Not a universal elimination of every possible fault/delay |
+| `stack_prefault` | Touch an 8 KiB local stack area in advance | Does not set the total stack limit or zero the entire stack |
+| Empty `for` loop | Avoid sleeping between GPIO edges | Consumes CPU; timing depends on generated code and CPU behavior |
+
+Priority 49 is not 49% CPU usage. `SCHED_OTHER` uses static scheduling priority 0; this is different from the ordinary nice value. The query `chrt -p PID` describes the selected thread (normally the process leader), not necessarily every helper thread a library creates. [Linux scheduling manual](https://man7.org/linux/man-pages/man7/sched.7.html)
+
+Your snapshot shows the RT main process at about **99% CPU**, which is expected for this busy-wait design even in the condition called “unloaded.” Unloaded means no deliberately added competing workload, not zero CPU usage.
+
+The comparison with `blink_v7` changes both scheduling policy **and** the waiting mechanism. Consequently, waveform differences cannot all be attributed to the kernel alone. A cleaner kernel comparison runs the same application/settings on both kernels.
+
+**中文：这个实时程序用“持续占着 CPU 等待”换取更直接的翻转时机；它不是睡醒后再排队。代价是 CPU 占用大，也仍然可能被更高优先级任务打断。**
+
+## 8. Final square-wave tests — what you actually captured
+
+Both capture files identify the booted RT kernel and contain unloaded/loaded sections.
+
+| File / condition | Queried program | PID | Policy | Priority |
+|---|---|---:|---|---:|
+| `test2_chrt.txt`, unloaded | `test_rt_v16 2500` | 1847 | SCHED_FIFO | 49 |
+| `test2_chrt.txt`, loaded | `test_rt_v16 2500` | 1847 | SCHED_FIFO | 49 |
+| `test2_chrt.txt`, loaded | `sort_v1` | 1869 | SCHED_OTHER | 0 |
+| `test4_chrt.txt`, unloaded | `blink_v7` (default argument) | 1930 | SCHED_OTHER | 0 |
+| `test4_chrt.txt`, loaded | `blink_v7` | 1930 | SCHED_OTHER | 0 |
+| `test4_chrt.txt`, loaded | `sort_v1` | 1948 | SCHED_OTHER | 0 |
+
+Each loaded section contains **20 actual `./sort_v1` process entries**, in addition to wrapper shells. This is good evidence that the intended competing workload existed at the snapshot time. The policies stay unchanged under load; load does not automatically turn an ordinary thread into an RT thread.
+
+`capture.sh` improves on launching 20 one-shot sorts: it creates 20 background shell workers, each repeatedly running sort. That explains how you maintain contention after an individual sort finishes. Its final Enter prompt allows time to inspect the scope, then its cleanup attempts to stop workers and sorts.
+
+However, `chrt` is not a frequency/jitter measurement, and a process snapshot does not prove all cores stayed saturated throughout the scope acquisition. The saved folder needs the associated waveform readings/photos and ideally utilization evidence to establish the physical effect of load.
+
+**中文：你们已经把老师要求的调度策略/优先级记录下来了，而且负载截图确实列出 20 个 sort。还需要把这两份文本和对应的示波器结果配对，才能说“满载对方波有什么影响”。**
+
+## 9. Review notes — improvements without changing your submitted code
+
+The source files were reviewed, not modified. These points help interpret the data and avoid misleading conclusions:
+
+1. **Optimization sensitivity:** the saved RT file still uses an ordinary `int i` and an empty loop. Optimizing compilers may remove it; `memset` on an unused stack array may also disappear. Record compiler flags and avoid comparing differently compiled versions. Adding `volatile` changes generated code and requires remeasuring frequencies.
+2. **GPIO error handling:** both C waveform files ignore `gpioInitialise()` failure. The RT file also lacks explicit termination cleanup. These are robustness improvements, not evidence that your saved run failed.
+3. **C timer edge case:** `blink_v7.c` adds its first half-period to `t.tv_nsec` before normalizing it. A rollover can make the first sleep invalid; it also ignores sleep return codes. Its later deadline updates are normalized.
+4. **Sort source details:** there are two comparison functions; only `cmp` is used by the `SORTED` path. `sizeof` should be printed with `%zu`, not `%d`. These are cleanup items; the major experimental issue is preserving a measurable workload and build settings.
+5. **Capture script assumptions:** it hardcodes `/home/pi/...`, assumes one matching target PID, and does not first prove an unloaded starting state. Its cleanup has no interrupt/error trap, and `killall sort_v1` is broader than stopping only its own children. In this script, killing a sort child alone can let its wrapper start another one; stop the load-generating wrappers too. Prefer its intended Enter-to-cleanup flow, then verify no residual load remains.
+6. **Earlier apparent reboot:** the chat reported resets/disconnections under load, but no diagnostic logs establishing a cause are saved here. Do not label them as a proven RT bug, power fault, or memory issue.
+
+## 10. What is well supported, and what is not yet archived?
+
+### Strongly supported by the saved evidence
+
+- The Pi booted **6.18.57-rt7-v8+ PREEMPT_RT**.
+- GPIO toggling was added to the RT skeleton.
+- The optional sorted benchmark is implemented with `-DSORTED` support.
+- Four perf logs show a consistent, large sorted/unsorted performance difference.
+- Stock-idle and both RT cyclictest histograms are available.
+- RT and ordinary scheduling policies are captured under both load conditions.
+- Each final loaded scheduling snapshot contains 20 sort processes.
+
+### Not found in this folder (may exist elsewhere)
+
+- Stock-loaded cyclictest results.
+- A complete table of Python/C/RT scope measurements with load, parameters, and photos.
+- Frequency-sweep plots documenting the performance knee and highest stable frequency.
+- The precise stock kernel release attached to its measurements.
+- Exact build commands/compiler versions for the archived executables, source commit, and `.config`.
+- SD-card backup images or a backup inventory; these may reasonably be stored elsewhere.
+
+Suggested waveform record:
+
+| Program | Kernel | Load | Input and units | Measured frequency | Period/jitter observations | Photo |
+|---|---|---|---|---|---|---|
+| Python blink_v3 | Stock | Unloaded / loaded | Frequency in Hz | To attach | To attach | To attach |
+| C blink_v7 | Stock | Unloaded / loaded | Half-period in ns | To attach | To attach | To attach |
+| RT test_rt_v16 | RT | Unloaded | 2500 loop iterations | To attach | To attach | To attach |
+| RT test_rt_v16 | RT | Loaded | 2500 loop iterations | To attach | To attach | To attach |
+| C blink_v7 | RT | Unloaded | Default 500000 ns | To attach | To attach | To attach |
+| C blink_v7 | RT | Loaded | Same 500000 ns | To attach | To attach | To attach |
+
+## 11. A defensible lab conclusion
+
+The saved results show that data ordering strongly affects the conditional-sum benchmark: sorting reduced branch misses and yielded approximately 2.3× shorter elapsed time on both labeled kernels. The RT latency tests showed substantially smaller observed latency extremes than the saved stock-idle test, although average latency was not lower. This illustrates that real-time behavior concerns timing predictability rather than universal throughput improvement.
+
+The system successfully booted the custom PREEMPT_RT kernel. Scheduling captures confirm that the RT waveform application used `SCHED_FIFO` at priority 49 while `blink_v7` and the competing sort workload used `SCHED_OTHER` at priority 0. The loaded captures document 20 sort processes. A quantitative conclusion about waveform stability under load still requires the associated oscilloscope measurements, because scheduling policy alone does not establish jitter or frequency accuracy.
+
+**中文总结：你们已经完成了内核启动验证、排序性能比较、延迟测试和调度记录。实验数据最清楚地说明两件事：数据顺序会影响 CPU 的执行效率；实时内核的价值主要在于减少偶发的大延迟。把示波器数据补齐后，就能进一步说明这种调度差异如何体现在真实 GPIO 波形上。**
+
+## 12. Evidence map
+
+All paths below are relative to this summary's location in `lab4_files`.
+
+| Topic | Local evidence |
+|---|---|
+| Kernel build | `patch.log`, `make.log`, `modules_install.log` |
+| Older/reference build logs | `lab4_files_f26/logs/` — keep separate from current results |
+| Stock latency | `hist_stock_idle.txt` |
+| RT latency | `lab4_files_f26/c_tests/cyclic_rt_unloaded.txt`, `cyclic_rt_loaded.txt` |
+| Main perf comparison | `lab4_files_f26/c_tests/perf_stock_unsorted.txt`, `perf_stock_sorted.txt`, `perf_rt_unsorted.txt`, `perf_rt_sorted.txt` |
+| Additional baseline run | `perf_unsorted_stock.txt` |
+| Final scheduling captures | `lab4_files_f26/c_tests/test2_chrt.txt`, `test4_chrt.txt` |
+| Sustained workload capture | `lab4_files_f26/c_tests/capture.sh` |
+| Implementations | `lab4_files_f26/c_tests/sort_v1.c`, `blink_v7.c`, `test_rt_v16.c`; `lab4_files_f26/python_code/blink_v3.py` |
+
+The course handout was already reviewed earlier in this conversation. The numeric conclusions here come from the actual logs above, not from the handout's sample outputs. Missing evidence is identified rather than filled with assumed results.

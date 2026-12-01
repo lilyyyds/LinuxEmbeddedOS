@@ -1,0 +1,65 @@
+# test_rt_v16  Mon Oct 26 04:49:30 PM EDT 2026
+Linux cl2939-bmr98 6.18.57-rt7-v8+ #1 SMP PREEMPT_RT Mon Oct 19 19:15:53 EDT 2026 aarch64 GNU/Linux
+
+== UNLOADED ==
+4 S root        1844    1582  0  80   0 -  5198 -      16:49 pts/1    00:00:00 sudo ./test_rt_v16 2500
+1 S root        1846    1844  0  80   0 -  5198 -      16:49 pts/2    00:00:00 sudo ./test_rt_v16 2500
+4 R root        1847    1846 99  10   - - 18731 -      16:49 pts/2    00:00:06 ./test_rt_v16 2500
+0 S benro       1855     987  0  80   0 -  1733 do_wai 16:49 pts/0    00:00:00 /bin/bash ./capture.sh test_rt_v16 test2_chrt.txt
+-- chrt test_rt_v16 --
+pid 1847's current scheduling policy: SCHED_FIFO
+pid 1847's current scheduling priority: 49
+
+== LOADED (20x sort_v1) ==
+4 S root        1844    1582  0  80   0 -  5198 -      16:49 pts/1    00:00:00 sudo ./test_rt_v16 2500
+1 S root        1846    1844  0  80   0 -  5198 -      16:49 pts/2    00:00:00 sudo ./test_rt_v16 2500
+4 R root        1847    1846 99  10   - - 18731 -      16:49 pts/2    00:00:12 ./test_rt_v16 2500
+0 S benro       1855     987  0  80   0 -  1733 do_wai 16:49 pts/0    00:00:00 /bin/bash ./capture.sh test_rt_v16 test2_chrt.txt
+1 S benro       1867    1855  0  80   0 -  1733 do_wai 16:49 pts/0    00:00:00 /bin/bash ./capture.sh test_rt_v16 test2_chrt.txt
+1 S benro       1868    1855  0  80   0 -  1733 do_wai 16:49 pts/0    00:00:00 /bin/bash ./capture.sh test_rt_v16 test2_chrt.txt
+0 R benro       1869    1867 13  80   0 -   572 -      16:49 pts/0    00:00:00 ./sort_v1
+1 S benro       1870    1855  0  80   0 -  1733 do_wai 16:49 pts/0    00:00:00 /bin/bash ./capture.sh test_rt_v16 test2_chrt.txt
+0 R benro       1871    1868 15  80   0 -   572 -      16:49 pts/0    00:00:00 ./sort_v1
+1 S benro       1872    1855  0  80   0 -  1733 do_wai 16:49 pts/0    00:00:00 /bin/bash ./capture.sh test_rt_v16 test2_chrt.txt
+1 S benro       1873    1855  0  80   0 -  1733 do_wai 16:49 pts/0    00:00:00 /bin/bash ./capture.sh test_rt_v16 test2_chrt.txt
+0 R benro       1874    1870 14  80   0 -   571 -      16:49 pts/0    00:00:00 ./sort_v1
+0 R benro       1875    1872 39  80   0 -   571 -      16:49 pts/0    00:00:02 ./sort_v1
+0 R benro       1876    1873 12  80   0 -   571 -      16:49 pts/0    00:00:00 ./sort_v1
+1 S benro       1877    1855  0  80   0 -  1733 do_wai 16:49 pts/0    00:00:00 /bin/bash ./capture.sh test_rt_v16 test2_chrt.txt
+1 S benro       1878    1855  0  80   0 -  1733 do_wai 16:49 pts/0    00:00:00 /bin/bash ./capture.sh test_rt_v16 test2_chrt.txt
+1 S benro       1879    1855  0  80   0 -  1733 do_wai 16:49 pts/0    00:00:00 /bin/bash ./capture.sh test_rt_v16 test2_chrt.txt
+1 S benro       1880    1855  0  80   0 -  1733 do_wai 16:49 pts/0    00:00:00 /bin/bash ./capture.sh test_rt_v16 test2_chrt.txt
+1 S benro       1881    1855  0  80   0 -  1733 do_wai 16:49 pts/0    00:00:00 /bin/bash ./capture.sh test_rt_v16 test2_chrt.txt
+0 R benro       1882    1877 12  80   0 -   572 -      16:49 pts/0    00:00:00 ./sort_v1
+0 R benro       1883    1878 14  80   0 -   571 -      16:49 pts/0    00:00:00 ./sort_v1
+0 R benro       1884    1879 13  80   0 -   571 -      16:49 pts/0    00:00:00 ./sort_v1
+0 R benro       1885    1880 13  80   0 -   572 -      16:49 pts/0    00:00:00 ./sort_v1
+0 R benro       1886    1881 13  80   0 -   572 -      16:49 pts/0    00:00:00 ./sort_v1
+1 S benro       1887    1855  0  80   0 -  1733 do_wai 16:49 pts/0    00:00:00 /bin/bash ./capture.sh test_rt_v16 test2_chrt.txt
+1 S benro       1888    1855  0  80   0 -  1733 do_wai 16:49 pts/0    00:00:00 /bin/bash ./capture.sh test_rt_v16 test2_chrt.txt
+1 S benro       1889    1855  0  80   0 -  1733 do_wai 16:49 pts/0    00:00:00 /bin/bash ./capture.sh test_rt_v16 test2_chrt.txt
+1 S benro       1890    1855  0  80   0 -  1733 do_wai 16:49 pts/0    00:00:00 /bin/bash ./capture.sh test_rt_v16 test2_chrt.txt
+0 R benro       1891    1887 14  80   0 -   571 -      16:49 pts/0    00:00:00 ./sort_v1
+0 R benro       1892    1888 12  80   0 -   572 -      16:49 pts/0    00:00:00 ./sort_v1
+0 R benro       1893    1889 13  80   0 -   572 -      16:49 pts/0    00:00:00 ./sort_v1
+1 S benro       1894    1855  0  80   0 -  1733 do_wai 16:49 pts/0    00:00:00 /bin/bash ./capture.sh test_rt_v16 test2_chrt.txt
+0 R benro       1895    1890 14  80   0 -   571 -      16:49 pts/0    00:00:00 ./sort_v1
+1 S benro       1896    1855  0  80   0 -  1733 do_wai 16:49 pts/0    00:00:00 /bin/bash ./capture.sh test_rt_v16 test2_chrt.txt
+1 S benro       1897    1855  0  80   0 -  1733 do_wai 16:49 pts/0    00:00:00 /bin/bash ./capture.sh test_rt_v16 test2_chrt.txt
+0 R benro       1898    1894 14  80   0 -   571 -      16:49 pts/0    00:00:00 ./sort_v1
+0 R benro       1899    1896 15  80   0 -   572 -      16:49 pts/0    00:00:00 ./sort_v1
+0 R benro       1900    1897 14  80   0 -   572 -      16:49 pts/0    00:00:00 ./sort_v1
+1 S benro       1901    1855  0  80   0 -  1733 do_wai 16:49 pts/0    00:00:00 /bin/bash ./capture.sh test_rt_v16 test2_chrt.txt
+1 S benro       1902    1855  0  80   0 -  1733 do_wai 16:49 pts/0    00:00:00 /bin/bash ./capture.sh test_rt_v16 test2_chrt.txt
+0 R benro       1903    1901 15  80   0 -   571 -      16:49 pts/0    00:00:00 ./sort_v1
+0 R benro       1904    1902 12  80   0 -   572 -      16:49 pts/0    00:00:00 ./sort_v1
+1 S benro       1905    1855  0  80   0 -  1733 do_wai 16:49 pts/0    00:00:00 /bin/bash ./capture.sh test_rt_v16 test2_chrt.txt
+0 R benro       1907    1905 13  80   0 -   572 -      16:49 pts/0    00:00:00 ./sort_v1
+-- chrt test_rt_v16 --
+pid 1847's current scheduling policy: SCHED_FIFO
+pid 1847's current scheduling priority: 49
+-- chrt sort_v1 --
+pid 1869's current scheduling policy: SCHED_OTHER
+pid 1869's current scheduling priority: 0
+pid 1869's current runtime parameter: 2100000
+

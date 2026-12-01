@@ -1,0 +1,32 @@
+== check_unloaded  15:41:23
+-- sort_v1 processes:
+    PID USER     CLS RTPRIO  NI PRI PSR %CPU COMMAND
+   (total sort_v1 running: 0)
+-- cyclictest threads:
+    PID     TID CLS RTPRIO  NI PSR %CPU COMMAND
+
+== hist_unloaded  15:41:28
+-- sort_v1 processes:
+    PID USER     CLS RTPRIO  NI PRI PSR %CPU COMMAND
+   (total sort_v1 running: 0)
+-- cyclictest threads:
+    PID     TID CLS RTPRIO  NI PSR %CPU COMMAND
+
+== hist_loaded  15:41:56
+-- sort_v1 processes:
+    PID USER     CLS RTPRIO  NI PRI PSR %CPU COMMAND
+   2386 pi        TS      -   0  19   0 33.3 sort_v1
+   2389 pi        TS      -   0  19   2 33.6 sort_v1
+   2391 pi        TS      -   0  19   1 33.0 sort_v1
+   2392 pi        TS      -   0  19   1 33.1 sort_v1
+   2406 pi        TS      -   0  19   0 26.4 sort_v1
+   2407 pi        TS      -   0  19   1 25.3 sort_v1
+   2408 pi        TS      -   0  19   0 25.1 sort_v1
+   (total sort_v1 running: 20)
+-- chrt -p 2386 (sort_v1)
+pid 2386's current scheduling policy: SCHED_OTHER
+pid 2386's current scheduling priority: 0
+pid 2386's current runtime parameter: 2100000
+-- cyclictest threads:
+    PID     TID CLS RTPRIO  NI PSR %CPU COMMAND
+

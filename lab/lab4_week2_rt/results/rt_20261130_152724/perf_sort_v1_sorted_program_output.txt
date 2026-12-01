@@ -1,0 +1,6 @@
+size of data = 131072, size of *data = 4
+elapsed time = 4.08990
+size of data = 131072, size of *data = 4
+elapsed time = 4.08740
+size of data = 131072, size of *data = 4
+elapsed time = 4.07966

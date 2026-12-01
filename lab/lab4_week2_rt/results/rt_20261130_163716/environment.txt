@@ -1,0 +1,63 @@
+=== date
+Mon Nov 30 04:37:16 PM EST 2026
+=== uname -a
+Linux cl2939-bmr98 6.18.57-rt7-v8+ #1 SMP PREEMPT_RT Mon Oct 19 19:15:53 EDT 2026 aarch64 GNU/Linux
+=== kernel tag
+rt
+=== /proc/cmdline
+coherent_pool=1M 8250.nr_uarts=1 snd_bcm2835.enable_headphones=0 cgroup_disable=memory numa_policy=interleave nvme.max_host_mem_size_mb=32 snd_bcm2835.enable_headphones=1 snd_bcm2835.enable_hdmi=1 snd_bcm2835.enable_hdmi=0  numa=fake=1 system_heap.max_order=0 iommu_dma_numa_policy=interleave smsc95xx.macaddr=DC:A6:32:B4:13:84 vc_mem.mem_base=0x3ec00000 vc_mem.mem_size=0x40000000  console=ttyS0,115200 console=tty1 root=PARTUUID=be5f4b3a-02 rootfstype=ext4 fsck.repair=yes rootwait fbcon=map:10 fbcon=font:VGA6*6 consoleblank=0 quiet splash plymouth.ignore-serial-consoles cfg80211.ieee80211_regdom=US dwc_otg.fiq_enable=0 dwc_otg.fiq_fsm_enable=0 dwc_otg.nak_holdoff=0
+=== kernel= line in config.txt
+/boot/firmware/config.txt:63:kernel=kernel8-rt.img
+=== preemption model
+(kernel config not exposed)
+=== /sys/kernel/realtime
+1
+=== sched_rt_runtime_us
+950000
+=== nproc
+4
+=== cpu freq governor
+      4 ondemand
+=== df -h
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        15G   13G  932M  94% /
+devtmpfs        666M     0  666M   0% /dev
+tmpfs           923M  8.0K  923M   1% /dev/shm
+tmpfs           369M  5.8M  364M   2% /run
+tmpfs           5.0M   16K  5.0M   1% /run/lock
+tmpfs           1.0M     0  1.0M   0% /run/credentials/systemd-journald.service
+/dev/mmcblk0p1  505M  105M  401M  21% /boot/firmware
+tmpfs           923M     0  923M   0% /tmp
+tmpfs           1.0M     0  1.0M   0% /run/credentials/getty@tty1.service
+tmpfs           1.0M     0  1.0M   0% /run/credentials/serial-getty@ttyS0.service
+tmpfs           185M   60K  185M   1% /run/user/1000
+=== free -h
+               total        used        free      shared  buff/cache   available
+Mem:           1.8Gi       221Mi       1.4Gi       5.8Mi       255Mi       1.6Gi
+Swap:          1.8Gi          0B       1.8Gi
+=== temp
+temp=59.4'C
+=== throttled
+throttled=0x0
+=== gcc
+gcc (Debian 14.2.0-19) 14.2.0
+=== perf
+perf version 6.18.50
+=== cyclictest
+cyclictest V 2.60
+=== running non-kernel processes (top CPU)
+    PID CLS RTPRIO  NI %CPU COMMAND
+   1209  TS      -   0  100 ps
+   1172  TS      -   0  3.5 bash
+      1  TS      -   0  2.6 systemd
+   1017  TS      -   0  1.4 wireplumber
+   1114  TS      -   0  0.9 sudo
+    992  TS      -   0  0.6 systemd
+    756  TS      -   0  0.5 NetworkManager
+     12  TS      -   0  0.5 kworker/u16:0-kvfree_rcu_reclaim
+    294  TS      -   0  0.5 systemd-udevd
+    696  TS      -   0  0.4 dbus-daemon
+    241  TS      -   0  0.4 systemd-journal
+   1015  TS      -   0  0.4 pipewire
+    112  FF     50   -  0.3 irq/41-mmc1
+    706  TS      -   0  0.2 systemd-logind

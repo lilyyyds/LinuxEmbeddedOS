@@ -1,0 +1,7 @@
+# command: cyclictest -p 90 -m -t4 -l 10000 -q
+# kernel: Linux cl2939-bmr98 6.18.57-rt7-v8+ #1 SMP PREEMPT_RT Mon Oct 19 19:15:53 EDT 2026 aarch64 GNU/Linux
+# /dev/cpu_dma_latency set to 0us
+T: 0 ( 1337) P:90 I:1000 C:  10000 Min:      4 Act:   21 Avg:   12 Max:      66
+T: 1 ( 1338) P:90 I:1500 C:   6678 Min:      4 Act:   15 Avg:    8 Max:      58
+T: 2 ( 1339) P:90 I:2000 C:   5008 Min:      4 Act:   12 Avg:    7 Max:      37
+T: 3 ( 1341) P:90 I:2500 C:   4006 Min:      4 Act:   10 Avg:    7 Max:      47
