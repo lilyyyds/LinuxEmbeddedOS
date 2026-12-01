@@ -1,0 +1,27 @@
+{
+  "label": null,
+  "writer_id": "writer01",
+  "session_id": "20261116_145953",
+  "simulation": true,
+  "sensor": "simulation",
+  "address": "0x18",
+  "range_g": 4,
+  "sensor_odr_hz": 100,
+  "target_read_hz": 100,
+  "units": "m/s^2",
+  "template": false,
+  "status": "ok",
+  "error": null,
+  "sample_id": "20261116T200027_e09aeca6c6c9",
+  "format_version": 1,
+  "created_utc": "2026-11-16T20:00:27.284927+00:00",
+  "sample_count": 365,
+  "duration_seconds": 3.6380843379997714,
+  "actual_read_hz": 100.05265578865833,
+  "max_gap_seconds": 0.015240950999668712,
+  "result": {
+    "status": "no_templates",
+    "label": null
+  },
+  "template_warnings": []
+}

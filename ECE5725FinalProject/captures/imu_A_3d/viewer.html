@@ -1,0 +1,64 @@
+<!doctype html><html><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IMU A 3D</title>
+<script src="https://cdn.jsdelivr.net/npm/plotly.js-dist-min@2.35.2/plotly.min.js"></script>
+<style>
+  html,body{margin:0;height:100%;font-family:system-ui,-apple-system,sans-serif;background:#fff;color:#222}
+  body{display:flex;flex-direction:column}
+  header{padding:10px 16px 4px}
+  h1{font-size:16px;margin:0 0 2px}
+  .sub{font-size:12px;color:#666}
+  #p{flex:1;min-height:300px}
+  .ctl{display:flex;align-items:center;gap:10px;padding:8px 16px 14px;font-size:13px}
+  .ctl input[type=range]{flex:1}
+  button{font:inherit;padding:4px 12px;border:1px solid #ccc;border-radius:6px;background:#f6f6f6;cursor:pointer}
+  #tl{min-width:64px;text-align:right;font-variant-numeric:tabular-nums}
+</style></head>
+<body>
+<header>
+  <h1>IMU 3D path · label A</h1>
+  <div class="sub">Exploratory reconstruction, cm, Z up. Color = time (purple → yellow), green dot = start, red × = pen now. Drag to rotate, scroll to zoom.</div>
+</header>
+<div id="p"></div>
+<div class="ctl">
+  <button id="play">▶ Play</button>
+  <input id="s" type="range" min="1" value="1">
+  <span id="tl"></span>
+</div>
+<script>
+const d=__DATA__, n=d.t.length;
+const s=document.getElementById('s'), tl=document.getElementById('tl'), btn=document.getElementById('play');
+s.max=n; s.value=n;
+function upto(k){return {x:[d.x.slice(0,k)],y:[d.y.slice(0,k)],z:[d.z.slice(0,k)],'marker.color':[d.t.slice(0,k)]};}
+const pad=a=>{const lo=Math.min(...a),hi=Math.max(...a),m=(hi-lo)*0.05;return [lo-m,hi+m];};
+Plotly.newPlot('p',[
+  {type:'scatter3d',mode:'lines+markers',name:'path',x:d.x,y:d.y,z:d.z,
+   marker:{size:2.5,color:d.t,colorscale:'Viridis',cmin:d.t[0],cmax:d.t[n-1],
+     colorbar:{title:{text:'t (s)',side:'right'},orientation:'h',x:0.5,xanchor:'center',y:-0.02,yanchor:'top',len:0.6,thickness:10}},
+   line:{color:'#aaa',width:2},hovertemplate:'t=%{marker.color:.2f}s<br>x=%{x:.1f} y=%{y:.1f} z=%{z:.1f}<extra></extra>'},
+  {type:'scatter3d',mode:'markers',name:'start',x:[d.x[0]],y:[d.y[0]],z:[d.z[0]],marker:{size:6,color:'#1a9850'}},
+  {type:'scatter3d',mode:'markers',name:'pen now',x:[d.x[n-1]],y:[d.y[n-1]],z:[d.z[n-1]],marker:{size:6,color:'#d73027',symbol:'x'}}
+],{
+  margin:{l:0,r:0,t:0,b:40},
+  showlegend:false,
+  scene:{aspectmode:'data',
+    xaxis:{title:'X cm',range:pad(d.x)},yaxis:{title:'Y cm',range:pad(d.y)},zaxis:{title:'Z cm',range:pad(d.z)},
+    camera:{eye:{x:1.4,y:1.4,z:0.9}}},
+  uirevision:'keep'
+},{responsive:true,displaylogo:false});
+function show(k){
+  Plotly.restyle('p',upto(k),[0]);
+  Plotly.restyle('p',{x:[[d.x[k-1]]],y:[[d.y[k-1]]],z:[[d.z[k-1]]]},[2]);
+  tl.textContent=d.t[k-1].toFixed(2)+' s';
+}
+s.oninput=()=>show(+s.value);
+let timer=null;
+btn.onclick=()=>{
+  if(timer){clearInterval(timer);timer=null;btn.textContent='▶ Play';return;}
+  if(+s.value>=n) s.value=1;
+  btn.textContent='⏸ Pause';
+  timer=setInterval(()=>{const k=Math.min(n,+s.value+1);s.value=k;show(k);
+    if(k>=n){clearInterval(timer);timer=null;btn.textContent='▶ Play';}},20);
+};
+show(n);
+</script></body></html>

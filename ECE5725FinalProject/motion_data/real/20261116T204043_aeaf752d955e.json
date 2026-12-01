@@ -1,0 +1,30 @@
+{
+  "label": "other",
+  "writer_id": "writer01",
+  "session_id": "20261116_153851",
+  "simulation": false,
+  "sensor": "LIS3DH",
+  "address": "0x18",
+  "range_g": 4,
+  "sensor_odr_hz": 100,
+  "target_read_hz": 100,
+  "units": "m/s^2",
+  "template": true,
+  "status": "ok",
+  "error": null,
+  "sample_id": "20261116T204043_aeaf752d955e",
+  "format_version": 1,
+  "created_utc": "2026-11-16T20:40:43.982319+00:00",
+  "sample_count": 109,
+  "duration_seconds": 1.0769668269995236,
+  "actual_read_hz": 100.28164033695698,
+  "max_gap_seconds": 0.015982619000169507,
+  "result": {
+    "status": "uncalibrated",
+    "label": null,
+    "nearest": "B",
+    "distance": 0.08291455451565129,
+    "threshold": null
+  },
+  "template_warnings": []
+}

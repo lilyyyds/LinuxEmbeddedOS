@@ -1,0 +1,4 @@
+P2809
+3axis Accel LIS3DH
+2809
+CRA72

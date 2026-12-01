@@ -1,0 +1,13 @@
+folder,text,confidence,ocr_seconds,verdict
+20261115_163425,200 New Canton Way | Robbinsville NJ 08691-2343 | 609-689-3000 | nj.sales@mcmaster.com | Line Product,0.988,9.04,correct
+20261115_163626,HELLO WORLD!,0.996,6.57,correct
+20261115_163722,Sr hddoH,0.697,6.29,incorrect
+20261115_163801,Happy Birthday,0.981,6.65,correct
+20261115_164532,大家好 今天天气很好,0.980,6.09,correct
+20261115_165031,,0.000,7.50,incorrect
+20261115_165121,,0.000,7.12,incorrect
+20261115_165800,李晨曦 吃饭了 | 电脑显示器.这是什么呢 靠你告折我我将感激不尽.,0.840,8.20,correct
+20261115_165841,HELLO WORLD! | Happy Birthday,0.993,6.71,correct
+20261116_133537,"Equivalent reformulations/transformations of optimization problems General definition; understand when optimization problem is convex as written. | Practice exercises: 4.1, 4.8, 4.12, 4.21(a)-(b), Convex relaxations and restrictions | Gradient descent for smooth unconstrained optimization problems [lecture notes] First-order optimality condition for unconstrained smooth convex opt. problems | their interpretation. Binary classification problems – Basic formulation. Different loss functions and | Understand how the choice of step-size affects convergence and stability of Gradient descent algorithm, understand its definition and derivation. | gradient descent algorithm | Understand role of strong convexity of the objective function Understand role of Lipschitz continuity of gradient function in choosing step size | 2nd order optimization algorithm, understand definition and derivation. | prelim 2 review",0.994,19.83,correct
+20261116_134743,P2809 | 3axis Accel LIS3DH | http://adafru.it/2809 | C8872-004 P2809D 2024-08-06,1.000,8.11,correct
+20261116_135013,P2809 | 3axis Accel LIS3DH | 2809 | CRA72,0.972,6.72,correct

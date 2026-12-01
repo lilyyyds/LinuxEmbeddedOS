@@ -1,0 +1,9 @@
+Equivalent reformulations/transformations of optimization problems General definition; understand when optimization problem is convex as written.
+Practice exercises: 4.1, 4.8, 4.12, 4.21(a)-(b), Convex relaxations and restrictions
+Gradient descent for smooth unconstrained optimization problems [lecture notes] First-order optimality condition for unconstrained smooth convex opt. problems
+their interpretation. Binary classification problems – Basic formulation. Different loss functions and
+Understand how the choice of step-size affects convergence and stability of Gradient descent algorithm, understand its definition and derivation.
+gradient descent algorithm
+Understand role of strong convexity of the objective function Understand role of Lipschitz continuity of gradient function in choosing step size
+2nd order optimization algorithm, understand definition and derivation.
+prelim 2 review

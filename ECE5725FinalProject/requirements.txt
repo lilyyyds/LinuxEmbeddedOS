@@ -1,0 +1,4 @@
+numpy>=1.24,<3
+pygame>=2.5,<3
+# Raspberry Pi only: install Blinka and LIS3DH separately (see README.md).
+# Optional photo correction: opencv-python-headless>=4.8,<5

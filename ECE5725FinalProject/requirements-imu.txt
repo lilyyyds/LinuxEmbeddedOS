@@ -1,0 +1,3 @@
+# Install on Raspberry Pi in a dedicated virtual environment.
+adafruit-blinka
+adafruit-circuitpython-lsm6ds

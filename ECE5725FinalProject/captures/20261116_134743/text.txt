@@ -1,0 +1,4 @@
+P2809
+3axis Accel LIS3DH
+http://adafru.it/2809
+C8872-004 P2809D 2024-08-06

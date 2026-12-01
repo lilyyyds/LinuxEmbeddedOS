@@ -1,0 +1,40 @@
+{
+  "simulated": false,
+  "driver": "ISM330DHCX",
+  "who_am_i": 107,
+  "address": 106,
+  "sensor_odr_hz": 104,
+  "accel_range_g": 4,
+  "gyro_range_dps": 500,
+  "label": "A",
+  "started_utc": "2026-11-30T19:25:40.796373+00:00",
+  "requested_poll_hz": 50.0,
+  "requested_seconds": 0.0,
+  "samples": 254,
+  "status": "stopped",
+  "timestamp": "host monotonic time at start of sequential reads",
+  "acceleration_units": "m/s^2",
+  "gyro_units": "rad/s",
+  "zero_reference": {
+    "method": "first_valid_sample",
+    "values": [
+      7.8185478454999995,
+      3.5198420446,
+      -2.1044874766999997,
+      -0.48105637508093707,
+      0.1472185224057217,
+      -0.09498954453979139
+    ],
+    "fields": [
+      "ax_m_s2",
+      "ay_m_s2",
+      "az_m_s2",
+      "gx_rad_s",
+      "gy_rad_s",
+      "gz_rad_s"
+    ],
+    "t_seconds": 0.0009492200001659512
+  },
+  "elapsed_seconds": 5.080332233000036,
+  "observed_poll_hz": 50.00838622847624
+}

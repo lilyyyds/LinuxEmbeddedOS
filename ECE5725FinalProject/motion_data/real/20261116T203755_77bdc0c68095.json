@@ -1,0 +1,22 @@
+{
+  "label": "C",
+  "writer_id": "writer01",
+  "session_id": "20261116_153652",
+  "simulation": false,
+  "sensor": "LIS3DH",
+  "address": "0x18",
+  "range_g": 4,
+  "sensor_odr_hz": 100,
+  "target_read_hz": 100,
+  "units": "m/s^2",
+  "template": false,
+  "status": "invalid",
+  "error": "Too little motion",
+  "sample_id": "20261116T203755_77bdc0c68095",
+  "format_version": 1,
+  "created_utc": "2026-11-16T20:37:55.436467+00:00",
+  "sample_count": 117,
+  "duration_seconds": 1.1597982009998304,
+  "actual_read_hz": 100.01739949242857,
+  "max_gap_seconds": 0.01613196499965852
+}
